@@ -1,0 +1,60 @@
+{
+ "duration_s": 16.0,
+ "intensity": 1.0,
+ "note": "Reference output = reference_output.wav (float32, raw, no normalisation, no fade).",
+ "events": [
+  {
+   "type": "strike",
+   "bell": 1,
+   "time": 0.25,
+   "velocity": 1.0
+  },
+  {
+   "type": "strike",
+   "bell": 2,
+   "time": 1.0,
+   "velocity": 0.7,
+   "height": 0.8
+  },
+  {
+   "type": "strike",
+   "bell": 3,
+   "time": 1.75,
+   "velocity": 0.9,
+   "angle": 0.4,
+   "height": 0.3
+  },
+  {
+   "type": "hand",
+   "gap": "LT",
+   "time": 2.5
+  },
+  {
+   "type": "strike",
+   "bell": 1,
+   "time": 5.0,
+   "velocity": 0.5
+  },
+  {
+   "type": "hand",
+   "gap": "TR",
+   "time": 6.0,
+   "rate_hz": 1.2,
+   "cycles": 5
+  },
+  {
+   "type": "hand",
+   "gap": "LR",
+   "time": 9.0,
+   "rate_hz": 0.6,
+   "cycles": 3,
+   "depth": 0.7
+  },
+  {
+   "type": "strike",
+   "bell": 3,
+   "time": 12.0,
+   "velocity": 1.0
+  }
+ ]
+}

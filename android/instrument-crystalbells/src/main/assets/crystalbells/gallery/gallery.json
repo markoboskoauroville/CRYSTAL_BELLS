@@ -1,0 +1,11 @@
+{
+  "credit": "Photos: Alan Tower",
+  "items": [
+    { "file": "gallery_01_trio.jpg", "caption": "Euphony Trio" },
+    { "file": "gallery_02_trio_light_trails.jpg", "caption": "Light trails of the spinning bowls" },
+    { "file": "gallery_03_duo.jpg", "caption": "From the Euphony line" },
+    { "file": "gallery_04_solo.jpg", "caption": "From the Euphony line" },
+    { "file": "gallery_05_bubble_board.jpg", "caption": "From the Euphony line" },
+    { "file": "gallery_06_bell_spin.mp4", "caption": "The bowls spin for up to seven minutes" }
+  ]
+}

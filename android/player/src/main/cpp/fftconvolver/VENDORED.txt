@@ -1,0 +1,4 @@
+FFTConvolver by HiFi-LoFi, MIT licence (COPYING.txt in this folder).
+https://github.com/HiFi-LoFi/FFTConvolver, branch non-uniform, commit f2cdeb04c42141d2caec19ca4f137398b2a76b85.
+Vendored on 29.11.2026 for Crystal Bells v24, the files unchanged.
+Its FFT (AudioFFT.cpp) is built on the radix-4 routines by Takuya Ooura (free for any use, with credit).
