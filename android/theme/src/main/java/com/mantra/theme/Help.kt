@@ -26,6 +26,7 @@ enum class HelpKey(val title: String, val text: String) {
     // PLAY
     RECORD("RECORD", "Press to start recording your playing, press again to stop; the dot is red while it records. It keeps the bells exactly as they sounded, not the room. The recording goes to PLAYER."),
     STOP_SOUND("S · STOP SOUND", "Like three hands laid on the glass: every bell and its echo fade away naturally in about a second and a half, while a ripple goes out from S and comes back into it. Strike again whenever you like."),
+    FULL_SCREEN("F · FULL SCREEN", "Hides the status bar and the navigation bar of Android, so only Crystal Bells is on the screen. Swipe from the edge to see them for a moment. Press F again to bring them back."),
     BELL_LEFT("LEFT BELL", "The lowest of the three. Tap to strike it: the middle is the fullest, high or low and left or right change its colour. Keep your finger on it to stop its ring."),
     BELL_TOP("TOP BELL", "The middle voice. Tap to strike it: the middle is the fullest, high or low and left or right change its colour. Keep your finger on it to stop its ring."),
     BELL_RIGHT("RIGHT BELL", "The highest of the three. Tap to strike it: the middle is the fullest, high or low and left or right change its colour. Keep your finger on it to stop its ring."),

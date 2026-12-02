@@ -70,7 +70,7 @@ fun AboutScreen() {
             Word("INFO@RESONANCEGROUP.US", HelpKey.LINK_MAIL, color = SAND, size = 12) { open("mailto:info@resonancegroup.us") }
             // the controls live on PLAY; here the same texts as H shows (HelpKey, their one place)
             BasicText("sound", Modifier.padding(top = 18.dp, bottom = 6.dp), style = mono(16, GOLD, true))
-            listOf(HelpKey.MALLET, HelpKey.HAND, HelpKey.RING, HelpKey.TONE, HelpKey.BEAT, HelpKey.SPACE, HelpKey.WAVES, HelpKey.RESET, HelpKey.STOP_SOUND)
+            listOf(HelpKey.MALLET, HelpKey.HAND, HelpKey.RING, HelpKey.TONE, HelpKey.BEAT, HelpKey.SPACE, HelpKey.WAVES, HelpKey.RESET, HelpKey.STOP_SOUND, HelpKey.FULL_SCREEN)
                 .forEach { BasicText("${it.title}  ${it.text}", Modifier.padding(vertical = 3.dp), style = mono(12, GREY)) }
             // v24: the spaces' credits (CC BY 4.0 asks for them) and the convolver's
             BasicText("spaces", Modifier.padding(top = 18.dp, bottom = 6.dp), style = mono(16, GOLD, true))

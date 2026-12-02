@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.heightIn
@@ -24,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -36,6 +38,9 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.mantra.player.Ripple
 import com.mantra.theme.HelpKey
 import com.mantra.theme.Space
@@ -88,14 +93,44 @@ private const val BREATH_MS = 7000
  */
 @Composable
 fun StopSoundKey(modifier: Modifier = Modifier) {
+    // S and F side by side: F is the full screen key
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        StopKey()
+        FullScreenKey()
+    }
+}
+
+@Composable
+private fun StopKey() {
     // where this key is on the screen, for the ripple that starts there
     val centre = remember { floatArrayOf(0f, 0f) }
-    Box(modifier.size(48.dp).onGloballyPositioned { val c = it.boundsInRoot().center; centre[0] = c.x; centre[1] = c.y }
+    Box(Modifier.size(48.dp).onGloballyPositioned { val c = it.boundsInRoot().center; centre[0] = c.x; centre[1] = c.y }
         .clip(CircleShape).control(HelpKey.STOP_SOUND) { Studio.stopSound(); StopRipple.start(Offset(centre[0], centre[1])) },
         contentAlignment = Alignment.Center) {
         Box(Modifier.size(36.dp).background(SAND.copy(alpha = 0.10f), CircleShape).border(1.dp, GREY.copy(alpha = 0.6f), CircleShape),
             contentAlignment = Alignment.Center) {
             BasicText("S", style = mono(15, SAND.copy(alpha = 0.8f), true))
+        }
+    }
+}
+
+/** v28: F, FULL SCREEN: hides the status bar and the navigation bar; a swipe from the edge shows them for a moment. Press again to bring them back. */
+@Composable
+private fun FullScreenKey() {
+    val c = LocalContext.current
+    var full by remember { mutableStateOf(false) }
+    Box(Modifier.size(48.dp).clip(CircleShape).control(HelpKey.FULL_SCREEN) {
+        val w = (c as? android.app.Activity)?.window ?: return@control
+        full = !full
+        val ctl = WindowCompat.getInsetsController(w, w.decorView)
+        if (full) {
+            ctl.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            ctl.hide(WindowInsetsCompat.Type.systemBars())
+        } else ctl.show(WindowInsetsCompat.Type.systemBars())
+    }, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(36.dp).background(SAND.copy(alpha = if (full) 0.22f else 0.10f), CircleShape).border(1.dp, GREY.copy(alpha = 0.6f), CircleShape),
+            contentAlignment = Alignment.Center) {
+            BasicText("F", style = mono(15, SAND.copy(alpha = 0.8f), true))
         }
     }
 }
